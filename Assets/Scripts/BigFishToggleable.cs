@@ -1,0 +1,52 @@
+using UnityEngine;
+
+public class BigFishToggleable : MonoBehaviour, IVisionToggleable
+{
+    private Renderer _renderer;
+    private Color offColor;
+
+    private void Awake()
+    {
+        _renderer = GetComponent<Renderer>();
+
+        offColor = new Color(0.3807206f, 0.4053652f, 0.9685534f);
+    }
+
+    private void Start()
+    {
+        // add this to the list of objects that should respond to global toggle
+        if (EnhancedVisionManager.Instance != null)
+        {
+            EnhancedVisionManager.Instance.Add(this);
+        }
+    }
+
+    public void ToggleEnhancedVision(bool val)
+    {
+        // turn on or off enhanced vision based on arg
+        if (val)
+        {
+            //bottom layer fish come back when enhanced vision is on
+            _renderer.enabled = true;
+            _renderer.material.color = offColor;
+            
+        }
+        else
+        {
+            //bottom layer fish disappear when enhanced vision is off
+            _renderer.enabled = false;
+            Debug.Log("bah");
+        }
+    }
+
+    public void OnDestroy()
+    {
+        // removes this to the list of objects that should respond to global toggle
+        //To prevent NullReferenceExceptions when trying to access a sprite renderer that doesn't exist
+        if (EnhancedVisionManager.Instance != null)
+        {
+            EnhancedVisionManager.Instance.Remove(this);
+        }
+
+    }
+}

@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 8545437923671726306}
   - component: {fileID: 7835487727239088898}
   - component: {fileID: 6810526960376957914}
-  - component: {fileID: -3375080767400120851}
+  - component: {fileID: 6879921085557680251}
   - component: {fileID: 6173884538262935570}
+  - component: {fileID: -4336738929459028443}
   m_Layer: 0
   m_Name: Fish
   m_TagString: Fish
@@ -61,7 +62,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 038a51e73281686428a60f5c2092c86f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -84,8 +85,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.3807206, g: 0.40536517, b: 0.9685534, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 333828627d23d094cbae1b1e098b5dab, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -121,8 +122,8 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!58 &-3375080767400120851
-CircleCollider2D:
+--- !u!70 &6879921085557680251
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -155,8 +156,9 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Offset: {x: -0.086027205, y: 0.43013656}
+  m_Size: {x: 0.8815111, y: 2.279455}
+  m_Direction: 0
 --- !u!114 &6173884538262935570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,3 +171,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4f38ca76d60b3a409cf0e4c0d10565a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishClick
+--- !u!114 &-4336738929459028443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8120497135899610458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2efb352a235e47f47974d63f13cc30c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishToggleable

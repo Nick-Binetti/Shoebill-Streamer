@@ -827,6 +827,50 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_MaxRayIntersections: 0
+--- !u!1 &689576907
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 689576909}
+  - component: {fileID: 689576908}
+  m_Layer: 0
+  m_Name: EnhancedVisionManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &689576908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689576907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aff0ae7d7a396df4daef41598cc21456, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnhancedVisionManager
+--- !u!4 &689576909
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689576907}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1132218138
 GameObject:
   m_ObjectHideFlags: 0
@@ -1008,6 +1052,50 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1227139374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1227139375}
+  - component: {fileID: 1227139376}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1227139375
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1227139374}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1227139376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1227139374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d81b4a2e1fc4b94fba0658e3305132d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
 --- !u!1 &1281616613
 GameObject:
   m_ObjectHideFlags: 0
@@ -1447,11 +1535,7 @@ MonoBehaviour:
   - WWW
   - '!!!!'
   - Hello! :D
-  messageTMPs:
-  - {fileID: 417145933}
-  - {fileID: 357966133}
-  - {fileID: 1132218140}
-  - {fileID: 490350929}
+  messageTMPs: []
 --- !u!1 &1604716704
 GameObject:
   m_ObjectHideFlags: 0
@@ -1788,6 +1872,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnFish
   spawnArea: {fileID: 2047270569}
   fishPrefab: {fileID: 8120497135899610458, guid: 6c4f9babfd91409429ca33c9daa49d66, type: 3}
+  bigFishPrefab: {fileID: 8120497135899610458, guid: 5bf66afde2ef2d34ca6ae75668a36d98, type: 3}
+  trashPrefab: {fileID: 8120497135899610458, guid: 9159752df3173f740b85e10ef9aa4790, type: 3}
   spawnCooldown: 1
 --- !u!212 &2047270572
 SpriteRenderer:
@@ -2031,3 +2117,5 @@ SceneRoots:
   - {fileID: 1281616615}
   - {fileID: 1604716708}
   - {fileID: 1833703764}
+  - {fileID: 689576909}
+  - {fileID: 1227139375}
