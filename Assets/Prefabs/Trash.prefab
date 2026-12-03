@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6810526960376957914}
   - component: {fileID: 6879921085557680251}
   - component: {fileID: 6173884538262935570}
-  - component: {fileID: -4336738929459028443}
+  - component: {fileID: -5128222922891628768}
   m_Layer: 0
   m_Name: Trash
   m_TagString: Fish
@@ -171,7 +171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4f38ca76d60b3a409cf0e4c0d10565a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishClick
---- !u!114 &-4336738929459028443
+--- !u!114 &-5128222922891628768
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -180,6 +180,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8120497135899610458}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2efb352a235e47f47974d63f13cc30c7, type: 3}
+  m_Script: {fileID: 11500000, guid: dc491ad8846dac244aa3d6d4ed82c6e9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FishToggleable
+  m_EditorClassIdentifier: Assembly-CSharp::TrashToggleable
+  pointValue: -5

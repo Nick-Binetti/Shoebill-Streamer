@@ -5,6 +5,9 @@ public class SmallFishToggleable : MonoBehaviour, IVisionToggleable
     private Renderer _renderer;
     private Color offColor;
 
+    [SerializeField]
+    private int pointValue = 1;
+
     private void Awake()
     {
         _renderer = GetComponent<Renderer>();
@@ -46,5 +49,9 @@ public class SmallFishToggleable : MonoBehaviour, IVisionToggleable
             EnhancedVisionManager.Instance.Remove(this);
         }
 
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.AddPoints(pointValue);
+        }
     }
 }

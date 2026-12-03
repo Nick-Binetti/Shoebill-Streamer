@@ -5,11 +5,14 @@ public class BigFishToggleable : MonoBehaviour, IVisionToggleable
     private Renderer _renderer;
     private Color offColor;
 
+    [SerializeField]
+    private int pointValue = 2;
+
     private void Awake()
     {
         _renderer = GetComponent<Renderer>();
 
-        offColor = new Color(0.3807206f, 0.4053652f, 0.9685534f);
+        offColor = new Color(0.3807206f, 0.4053652f, 0.9685534f); //cornflower blue(underwater effect)
     }
 
     private void Start()
@@ -29,7 +32,7 @@ public class BigFishToggleable : MonoBehaviour, IVisionToggleable
             //bottom layer fish come back when enhanced vision is on
             _renderer.enabled = true;
             _renderer.material.color = offColor;
-            
+
         }
         else
         {
@@ -46,6 +49,11 @@ public class BigFishToggleable : MonoBehaviour, IVisionToggleable
         if (EnhancedVisionManager.Instance != null)
         {
             EnhancedVisionManager.Instance.Remove(this);
+        }
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.AddPoints(pointValue);
         }
 
     }
