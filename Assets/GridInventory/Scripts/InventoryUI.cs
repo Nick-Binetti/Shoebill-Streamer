@@ -19,11 +19,12 @@ public class InventoryUI : MonoBehaviour
     private Grid inventoryGrid;
 
     private void Start()
-    {
+    {        
         inventoryGrid = new Grid(width, height, cellSize, transform.position);
 
         CreateGrid();
 
+        /*
         //eventually change out for instantiation of scriptable objects
         //Item keyblade 
         Item keyblade = ScriptableObject.CreateInstance<Item>();
@@ -52,6 +53,7 @@ public class InventoryUI : MonoBehaviour
         CreateItemUI(keyblade);
         CreateItemUI(oblivion);
         CreateItemUI(oathKeeper);
+        */
     }
 
     private void CreateGrid()
@@ -81,5 +83,24 @@ public class InventoryUI : MonoBehaviour
         itemUI.Setup(item, cellSize, inventoryGrid);
 
         //play around with OnValidate to have items build themselves outside of runtime
+    }
+
+    /// <summary>
+    /// places an item randomly in the grid; accounts for size but not items already in the grid
+    /// </summary>
+    /// <param name="item">type of item to place</param>
+    /// <returns>true if an item was placed, false otherwise</returns>
+    public bool PlaceItemRandomly(Item item)
+    {
+        if (item == null)
+            return false;
+
+        Vector2 pos = new Vector2(Random.Range(0, width - item.width + 1), 
+            Random.Range(0, height - item.height + 1));
+
+        item.gridPos = pos;
+        CreateItemUI(item);
+
+        return true;
     }
 }

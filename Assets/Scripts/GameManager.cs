@@ -78,7 +78,8 @@ public class GameManager : MonoBehaviour
     public void AddPoints(int amount)
     {
         points += amount;
-        pointsText.text = $"Points: {points}";
+        if (pointsText != null)
+            pointsText.text = $"Points: {points}";
 
         //OnScoreChanged?.Invoke(points);
     }

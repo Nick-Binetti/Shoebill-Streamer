@@ -8,6 +8,9 @@ public class TrashToggleable : MonoBehaviour, IVisionToggleable
     [SerializeField]
     private int pointValue = -5;
 
+    public bool ShouldDespawn { get; set; } = false;
+
+
     private void Awake()
     {
         _renderer = GetComponent<Renderer>();
@@ -48,11 +51,21 @@ public class TrashToggleable : MonoBehaviour, IVisionToggleable
         {
             EnhancedVisionManager.Instance.Remove(this);
         }
+
+        // destroy without scoring if store is full or reached despawn area
+        if (ShouldDespawn || (FishGridManager.Instance != null && FishGridManager.Instance.FullStore))
+            return;
+
         if (GameManager.Instance != null)
         {
             //Decreases time left instead of points
             GameManager.Instance.gameLength += pointValue;
         }
         
+        // add to grid inventory
+        if (FishGridManager.Instance != null)
+        {
+            FishGridManager.Instance.StoreCaughtFish(2);
+        }
     }
 }

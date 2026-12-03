@@ -8,6 +8,9 @@ public class BigFishToggleable : MonoBehaviour, IVisionToggleable
     [SerializeField]
     private int pointValue = 2;
 
+    public bool ShouldDespawn { get; set; } = false;
+
+
     private void Awake()
     {
         _renderer = GetComponent<Renderer>();
@@ -51,10 +54,19 @@ public class BigFishToggleable : MonoBehaviour, IVisionToggleable
             EnhancedVisionManager.Instance.Remove(this);
         }
 
+        // destroy without scoring if store is full or reached despawn area
+        if (ShouldDespawn || (FishGridManager.Instance != null && FishGridManager.Instance.FullStore))
+            return;
+
         if (GameManager.Instance != null)
         {
             GameManager.Instance.AddPoints(pointValue);
         }
 
+        // add to grid inventory
+        if (FishGridManager.Instance != null)
+        {
+            FishGridManager.Instance.StoreCaughtFish(1);
+        }
     }
 }

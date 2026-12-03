@@ -8,6 +8,8 @@ public class SmallFishToggleable : MonoBehaviour, IVisionToggleable
     [SerializeField]
     private int pointValue = 1;
 
+    public bool ShouldDespawn { get; set; } = false;
+
     private void Awake()
     {
         _renderer = GetComponent<Renderer>();
@@ -42,6 +44,7 @@ public class SmallFishToggleable : MonoBehaviour, IVisionToggleable
 
     public void OnDestroy()
     {
+
         // removes this to the list of objects that should respond to global toggle
         //To prevent NullReferenceExceptions when trying to access a sprite renderer that doesn't exist
         if (EnhancedVisionManager.Instance != null)
@@ -49,9 +52,19 @@ public class SmallFishToggleable : MonoBehaviour, IVisionToggleable
             EnhancedVisionManager.Instance.Remove(this);
         }
 
+        // destroy without scoring if store is full or reached despawn area
+        if (ShouldDespawn || (FishGridManager.Instance != null && FishGridManager.Instance.FullStore))
+            return;
+
         if (GameManager.Instance != null)
         {
             GameManager.Instance.AddPoints(pointValue);
+        }
+
+        // add to grid inventory
+        if (FishGridManager.Instance != null)
+        {
+            FishGridManager.Instance.StoreCaughtFish(0);
         }
     }
 }
