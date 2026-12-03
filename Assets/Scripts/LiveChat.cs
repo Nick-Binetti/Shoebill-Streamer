@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 // generates a random message from a list on intervals and updates a visual chat log
 public class LiveChat : MonoBehaviour
@@ -8,13 +9,15 @@ public class LiveChat : MonoBehaviour
     private List<string> chatters;
     [SerializeField]
     private List<string> messageOptions;
+    [SerializeField]
+    private List<TMP_Text> messageTMPs;
 
     private const int MAX_DISPLAYED_MESSAGES = 4;
     private string[] displayedMessages = new string[MAX_DISPLAYED_MESSAGES];
 
     // range in seconds for when a new message appears
-    private float minTimeUntilMessage = 1f;
-    private float maxTimeUntilMessage = 10f;
+    private float minTimeUntilMessage = 0.1f;
+    private float maxTimeUntilMessage = 6f;
 
     private float timeUntilMessage;
 
@@ -49,7 +52,7 @@ public class LiveChat : MonoBehaviour
             if (displayedMessages[i] == null || displayedMessages[i].Length == 0)
             {
                 displayedMessages[i] = _message;
-                // UpdateUI()
+                UpdateUI();
                 return;
             }
         }
@@ -60,12 +63,23 @@ public class LiveChat : MonoBehaviour
             displayedMessages[i] = displayedMessages[i + 1];
         }
         displayedMessages[MAX_DISPLAYED_MESSAGES - 1] = _message;
-        // UpdateUI()
+
+        UpdateUI();
     }
 
+    /// <summary>
+    /// updates the UI to match list of messages to display
+    /// </summary>
     private void UpdateUI()
     {
+        int len = messageTMPs.Count;
+        if (messageTMPs == null || displayedMessages.Length != len)
+            return;
 
+        for (int i = 0; i < len; i++)
+        {
+            messageTMPs[i].text = displayedMessages[i];
+        }
     }
 
     /// <summary>
@@ -82,7 +96,7 @@ public class LiveChat : MonoBehaviour
         // return a random chatter saying a random message
         string msg = chatters[Random.Range(0, chatters.Count)];
         msg += ": ";
-        msg = messageOptions[Random.Range(0, messageOptions.Count)];
+        msg += messageOptions[Random.Range(0, messageOptions.Count)];
         return msg;
     }
 }

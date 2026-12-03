@@ -66,16 +66,38 @@ MonoBehaviour:
   dependencies:
   - dependency: {fileID: 2800000, guid: 3028dc075ba8c584d9bc7d1e0255e038, type: 3}
     instantiationMode: 1
+  - dependency: {fileID: 2800000, guid: 523ce3cf0786f02439d247a99cc5054a, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 7709140071047733437, guid: 9a7f46ad69d1d7e4c83d9d7cf68b73a9, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 2800000, guid: a09e3f449d7fa5540bbe83b47bb286c2, type: 3}
+    instantiationMode: 0
   - dependency: {fileID: 156347934940266586, guid: 1d02b44f81ff1dc4585955de30251b21, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 2800000, guid: ee148e281f3c41c5b4ff5f8a5afe5a6c, type: 3}
+    instantiationMode: 1
+  - dependency: {fileID: 2800000, guid: e0a4a8e85f88d65419afdc1314187037, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 2800000, guid: 7a0d2ba3745ecaf46bb6abb8946c5d6d, type: 3}
+    instantiationMode: 0
+  - dependency: {fileID: 2800000, guid: 2fd6421f253b4ef1a19526541f9ffc0c, type: 3}
+    instantiationMode: 1
+  - dependency: {fileID: 11400000, guid: 2e498d1c8094910479dc3e1b768306a4, type: 2}
+    instantiationMode: 1
+  - dependency: {fileID: 2800000, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
     instantiationMode: 0
   - dependency: {fileID: 8120497135899610458, guid: 6c4f9babfd91409429ca33c9daa49d66, type: 3}
     instantiationMode: 0
-  - dependency: {fileID: 2800000, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  - dependency: {fileID: 1062942983192070995, guid: 91c28d9b9a3fa924cb3b84a4a66d2f40, type: 3}
     instantiationMode: 0
   - dependency: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
     instantiationMode: 0
+  - dependency: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    instantiationMode: 1
+  - dependency: {fileID: 12800000, guid: e3265ab4bf004d28a9537516768c1c75, type: 3}
+    instantiationMode: 1
   templatePipeline: {fileID: 0}
   badge: {fileID: 0}
   addToDefaults: 1
